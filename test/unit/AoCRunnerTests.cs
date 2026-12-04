@@ -1,7 +1,9 @@
-﻿namespace AoC.Tests;
+﻿using JetBrains.Annotations;
+
+namespace AoC.Tests;
 
 [SuppressMessage("ReSharper", "AsyncApostle.AsyncMethodNamingHighlighting")]
-public abstract class AoCRunnerTests<TRunner>
+public abstract class AoCRunnerTests<[MeansImplicitUse] TRunner>
 {
     [Fact]
     public abstract Task Part1();
