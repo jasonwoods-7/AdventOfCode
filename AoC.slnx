@@ -5,6 +5,8 @@
     <File Path=".gitignore" />
     <File Path="Directory.Build.props" />
     <File Path="Directory.Packages.props" />
+    <File Path="README.md" />
+    <File Path="Scaffold.cs" />
   </Folder>
   <Project Path="src/AoC.csproj" />
   <Project Path="test/unit/AoC.Tests.csproj" />
