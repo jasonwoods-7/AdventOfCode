@@ -5,7 +5,7 @@
     <UserSecretsId>44f45458-cf4c-4106-8eab-4dcca82df54e</UserSecretsId>
     <NoWarn>$(NoWarn),xUnit1004,xUnit1051</NoWarn>
     <Verify_SponsorshipExemption>OpenSource</Verify_SponsorshipExemption>
-    <Verify_SponsorshipExemptionUntil>2027-11</Verify_SponsorshipExemptionUntil>
+    <Verify_SponsorshipExemptionUntil>2027-12</Verify_SponsorshipExemptionUntil>
   </PropertyGroup>
 
   <ItemGroup>
