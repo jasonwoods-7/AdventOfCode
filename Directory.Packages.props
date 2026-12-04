@@ -1,6 +1,7 @@
 <Project>
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <PinTransitivePackageVersions>true</PinTransitivePackageVersions>
   </PropertyGroup>
   <ItemGroup>
     <PackageVersion Include="AnyOf" Version="0.5.0.1" />
@@ -13,13 +14,13 @@
     <PackageVersion Include="Microsoft.Extensions.Hosting" Version="11.0.0" />
     <PackageVersion Include="Microsoft.Extensions.Logging" Version="11.0.0" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
-    <PackageVersion Include="Serilog" Version="4.4.0" />
+    <PackageVersion Include="Serilog" Version="4.4.1" />
     <PackageVersion Include="Serilog.Extensions.Logging" Version="11.0.0" />
     <PackageVersion Include="Serilog.Sinks.XUnit3" Version="2.1.2" />
     <PackageVersion Include="Shouldly" Version="4.3.0" />
     <PackageVersion Include="SuperLinq" Version="6.5.0" />
-    <PackageVersion Include="Verify.ClipboardAccept" Version="33.7.3" />
-    <PackageVersion Include="Verify.XunitV3" Version="33.7.3" />
+    <PackageVersion Include="Verify.ClipboardAccept" Version="33.8.0" />
+    <PackageVersion Include="Verify.XunitV3" Version="33.8.0" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
     <PackageVersion Include="xunit.v3" Version="4.0.3" />
   </ItemGroup>
