@@ -1,9 +1,12 @@
 namespace AoC.Y2026.Day05.Operations;
 
-public class NumberOperation(int value) : IOperation
+[DebuggerDisplay("{Value}")]
+public class NumberOperation(long value) : IOperation
 {
-    public int Value { get; } = value;
+    public static readonly NumberOperation Zero = new(0L);
+
+    public long Value { get; } = value;
 
     public NumberOperation Apply(NumberOperation input) =>
-        input.Value >= 1_000 ? input : new NumberOperation((input.Value * 10) + Value);
+        input.Value >= 1_000L ? input : new NumberOperation((input.Value * 10L) + Value);
 }

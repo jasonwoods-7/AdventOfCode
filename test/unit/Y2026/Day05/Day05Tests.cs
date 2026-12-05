@@ -18,7 +18,7 @@ public class Day05Tests : AoCRunnerTests<AoC.Y2026.Day05.Day05>
         var actual = runner.RunPart1(input, cancellationToken: cts.Token);
 
         // Assert
-        actual.ShouldBe(4_268);
+        actual.ShouldBe(4_268L);
     }
 
     public override async Task Part1()

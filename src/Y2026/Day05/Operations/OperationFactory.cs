@@ -2,39 +2,18 @@ namespace AoC.Y2026.Day05.Operations;
 
 static class OperationFactory
 {
-    public static IOperation Create(string operation)
-    {
-        if (string.Equals(operation, "bksp", StringComparison.Ordinal))
+    public static IOperation Create(string operation) =>
+        operation switch
         {
-            return new BackspaceOperation();
-        }
-
-        if (string.Equals(operation, "oct", StringComparison.Ordinal))
-        {
-            return new OctalOperation();
-        }
-
-        if (operation[0] == '*')
-        {
-            var value = int.Parse(operation[1..], CultureInfo.InvariantCulture);
-            return new MultiplyOperation(value);
-        }
-
-        if (operation[0] == '/')
-        {
-            var value = int.Parse(operation[1..], CultureInfo.InvariantCulture);
-            return new DivideOperation(value);
-        }
-
-        if (operation.Contains("->", StringComparison.Ordinal))
-        {
-            var parts = operation.Split("->");
-            var from = int.Parse(parts[0], CultureInfo.InvariantCulture);
-            var to = int.Parse(parts[1], CultureInfo.InvariantCulture);
-            return new TransformOperation(from, to);
-        }
-
-        var number = int.Parse(operation, CultureInfo.InvariantCulture);
-        return new NumberOperation(number);
-    }
+            "bksp" => new BackspaceOperation(),
+            "oct" => new OctalOperation(),
+            _ when operation.StartsWith('*', StringComparison.Ordinal) => new MultiplyOperation(
+                long.Parse(operation[1..], CultureInfo.InvariantCulture)
+            ),
+            _ when operation.StartsWith('/', StringComparison.Ordinal) => new DivideOperation(
+                long.Parse(operation[1..], CultureInfo.InvariantCulture)
+            ),
+            _ when operation.Split("->") is [var from, var to] => new TransformOperation(from, to),
+            _ => new NumberOperation(long.Parse(operation, CultureInfo.InvariantCulture)),
+        };
 }

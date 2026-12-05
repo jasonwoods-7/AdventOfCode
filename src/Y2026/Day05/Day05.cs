@@ -6,7 +6,7 @@ using ParsedInput = ImmutableList<IOperation>;
 
 public partial class Day05 : IAoCRunner<ParsedInput, long>
 {
-    [GeneratedRegex(@"\[(?<button>.*?)\]", RegexOptions.None, 1_000)]
+    [GeneratedRegex(@"\[(?<button>.*?)\]", RegexOptions.ExplicitCapture, 1_000)]
     private static partial Regex ButtonRegex { get; }
 
     public ParsedInput ParseInput(IEnumerable<string> puzzleInput) =>
@@ -24,7 +24,7 @@ public partial class Day05 : IAoCRunner<ParsedInput, long>
         input
             .Cartesian(input, input)
             .Select(op =>
-                op.Item3.Apply(op.Item2.Apply(op.Item1.Apply(new NumberOperation(0)))).Value
+                op.Item3.Apply(op.Item2.Apply(op.Item1.Apply(NumberOperation.Zero))).Value
             )
             .Distinct()
             .Sum();
@@ -35,15 +35,15 @@ public partial class Day05 : IAoCRunner<ParsedInput, long>
         CancellationToken cancellationToken = default
     )
     {
-        var seen = new System.Collections.Generic.HashSet<int>();
-        PressButton(input, new NumberOperation(0), seen);
+        var seen = new System.Collections.Generic.HashSet<long>();
+        PressButton(input, NumberOperation.Zero, seen);
         return seen.Sum();
     }
 
     static void PressButton(
         ParsedInput input,
         NumberOperation current,
-        System.Collections.Generic.HashSet<int> seen
+        System.Collections.Generic.HashSet<long> seen
     )
     {
         foreach (var next in input.Select(op => op.Apply(current)))
