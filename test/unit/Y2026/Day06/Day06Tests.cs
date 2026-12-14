@@ -1,0 +1,59 @@
+namespace AoC.Tests.Y2026.Day06;
+
+[SuppressMessage("ReSharper", "AsyncApostle.AsyncMethodNamingHighlighting")]
+[SuppressMessage("ReSharper", "AsyncApostle.ConfigureAwaitHighlighting")]
+public class Day06Tests : AoCRunnerTests<AoC.Y2026.Day06.Day06>
+{
+    [Fact]
+    public async Task Part1Example()
+    {
+        // Arrange
+        var runner = CreateRunner();
+
+        var input = runner.ParseInput(await InputHelpers.ReadInputFileAsync("example.txt"));
+
+        using var cts = TokenSourceHelpers.CreateDefaultTokenSource();
+
+        // Act
+        var actual = runner.RunPart1(input, cancellationToken: cts.Token);
+
+        // Assert
+        actual.ShouldBe(6L);
+    }
+
+    public override async Task Part1()
+    {
+        // Arrange
+        var runner = CreateRunner();
+
+        var input = runner.ParseInput(
+            await InputHelpers.ReadInputFileAsync().ConfigureAwait(false)
+        );
+
+        using var cts = TokenSourceHelpers.CreateDefaultTokenSource();
+
+        // Act
+        var actual = runner.RunPart1(input, cancellationToken: cts.Token);
+
+        // Assert
+        actual.ShouldBe(1_480L);
+    }
+
+    public override async Task Part2()
+    {
+        // Arrange
+        var runner = CreateRunner();
+
+        var input = runner.ParseInput(
+            await InputHelpers.ReadInputFileAsync().ConfigureAwait(false)
+        );
+
+        using var cts = TokenSourceHelpers.CreateDefaultTokenSource();
+
+        // Act
+        var actual = runner.RunPart2(input, cancellationToken: cts.Token);
+
+        // Assert
+        actual.ShouldBe(0);
+    }
+}
